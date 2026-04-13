@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Testing - 图片文字排版测试</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar glass">
+        <div class="brand">
+          <div class="brand__dot"></div>
+          <div class="brand__title">
+            <div class="brand__name">Web Testing</div>
+            <div class="brand__sub">图片 + 文字 自动排版（视觉原型）</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="segmented glass">
+            <button class="segmented__btn is-active" data-template="1" type="button">模板 1</button>
+            <button class="segmented__btn" data-template="2" type="button">模板 2</button>
+          </div>
+
+          <button class="btn glass" id="btnPause" type="button" aria-pressed="false">
+            暂停
+          </button>
+        </div>
+      </header>
+
+      <main class="stage" aria-live="polite">
+        <section class="card glass" id="card">
+          <div class="media" id="media" aria-hidden="true">
+            <div class="media__slide" id="mediaSlide">
+              <div class="media__img" id="mediaImg"></div>
+            </div>
+            <div class="media__vignette"></div>
+            <div class="media__grain"></div>
+          </div>
+
+          <div class="content">
+            <div class="pill glass" id="timePill">—</div>
+            <h1 class="title" id="title">—</h1>
+            <p class="desc" id="desc">—</p>
+
+            <div class="meta">
+              <div class="meta__hint">自动轮播：每 3 秒切换（可暂停）</div>
+              <div class="meta__count" id="count">0 / 0</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="empty glass" id="emptyState" hidden>
+          <h2 class="empty__title">还没有找到图片</h2>
+          <p class="empty__desc">
+            请把图片放到项目根目录的 <code>Picture example</code> 文件夹里，然后运行生成清单脚本：
+          </p>
+          <pre class="empty__code">node .\site\scripts\generate-slides.mjs</pre>
+          <p class="empty__desc">
+            生成完成后，刷新本页即可自动展示（支持横竖照片、手机端与桌面端自适应）。
+          </p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__inner glass">
+          <span>风格：白色毛玻璃 / 圆角 / 彩色按钮</span>
+          <span class="footer__sep">·</span>
+          <span>模板 1：时间先出、文字后出、Ken Burns 细节展示</span>
+          <span class="footer__sep">·</span>
+          <span>模板 2：从右侧滑入、停留切换更利落</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
