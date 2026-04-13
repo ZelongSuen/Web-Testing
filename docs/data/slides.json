@@ -1,32 +1,32 @@
 [
   {
-    "src": "../Picture example/istockphoto-1088711204-612x612.jpg",
-    "time": "2026-04-12",
-    "title": "istockphoto 1088711204 612x612",
+    "src": "./Picture example/240_F_1449647714_tb83mN757Zw5CaGxOusqtRDxIjGeLxLm.jpg",
+    "time": "2026-04-13",
+    "title": "240 F 1449647714 tb83mN757Zw5CaGxOusqtRDxIjGeLxLm",
     "desc": "这是一段活动说明占位文案：你可以在 slides.json 里为每张照片单独编辑文案，让手机端与网页端都保持美观排版。"
   },
   {
-    "src": "../Picture example/istockphoto-1136890126-612x612.jpg",
-    "time": "2026-04-12",
-    "title": "istockphoto 1136890126 612x612",
+    "src": "./Picture example/download.jpg",
+    "time": "2026-04-13",
+    "title": "download",
     "desc": "这是一段活动说明占位文案：你可以在 slides.json 里为每张照片单独编辑文案，让手机端与网页端都保持美观排版。"
   },
   {
-    "src": "../Picture example/istockphoto-1366658228-612x612.jpg",
-    "time": "2026-04-12",
-    "title": "istockphoto 1366658228 612x612",
+    "src": "./Picture example/LEBH43OUGH.jpg",
+    "time": "2026-04-13",
+    "title": "LEBH43OUGH",
     "desc": "这是一段活动说明占位文案：你可以在 slides.json 里为每张照片单独编辑文案，让手机端与网页端都保持美观排版。"
   },
   {
-    "src": "../Picture example/istockphoto-2185613084-612x612.jpg",
-    "time": "2026-04-12",
-    "title": "istockphoto 2185613084 612x612",
+    "src": "./Picture example/sunset-calm_UTHXQFKCIY.jpg",
+    "time": "2026-04-13",
+    "title": "sunset calm UTHXQFKCIY",
     "desc": "这是一段活动说明占位文案：你可以在 slides.json 里为每张照片单独编辑文案，让手机端与网页端都保持美观排版。"
   },
   {
-    "src": "../Picture example/istockphoto-2230818168-612x612.jpg",
-    "time": "2026-04-12",
-    "title": "istockphoto 2230818168 612x612",
+    "src": "./Picture example/ZZKVG2MLWJ.jpg",
+    "time": "2026-04-13",
+    "title": "ZZKVG2MLWJ",
     "desc": "这是一段活动说明占位文案：你可以在 slides.json 里为每张照片单独编辑文案，让手机端与网页端都保持美观排版。"
   }
 ]

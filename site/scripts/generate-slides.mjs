@@ -1,9 +1,11 @@
-import { readdir, writeFile } from "node:fs/promises";
+import { readdir, writeFile, cp, mkdir } from "node:fs/promises";
 import { extname, join, relative, basename } from "node:path";
 
 const ROOT = process.cwd();
 const PICTURE_DIR = join(ROOT, "Picture example");
-const OUT = join(ROOT, "site", "data", "slides.json");
+const OUT_SITE = join(ROOT, "site", "data", "slides.json");
+const OUT_DOCS = join(ROOT, "docs", "data", "slides.json");
+const DOCS_PICTURE_DIR = join(ROOT, "docs", "Picture example");
 
 const IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"]);
 
@@ -50,7 +52,8 @@ async function main() {
     .sort((a, b) => a.localeCompare(b, "zh-Hans-CN", { numeric: true, sensitivity: "base" }));
 
   const time = defaultTime();
-  const slides = files.map((name) => {
+
+  const slidesSite = files.map((name) => {
     const title = titleFromFilename(name);
     const srcAbs = join(PICTURE_DIR, name);
     const src = relative(join(ROOT, "site"), srcAbs).split("\\").join("/");
@@ -62,9 +65,27 @@ async function main() {
     };
   });
 
-  await writeFile(OUT, JSON.stringify(slides, null, 2), "utf8");
-  console.log(`已生成 ${slides.length} 条：${OUT}`);
-  console.log("提示：如需自定义时间/标题/文案，请直接编辑 site/data/slides.json。");
+  await writeFile(OUT_SITE, JSON.stringify(slidesSite, null, 2), "utf8");
+  console.log(`已生成 ${slidesSite.length} 条：${OUT_SITE}`);
+
+  await mkdir(join(ROOT, "docs", "data"), { recursive: true });
+  await cp(PICTURE_DIR, DOCS_PICTURE_DIR, { recursive: true, force: true });
+
+  const slidesDocs = files.map((name) => {
+    const title = titleFromFilename(name);
+    const src = `./Picture example/${name}`.replace(/\\/g, "/");
+    return {
+      src,
+      time,
+      title,
+      desc: defaultDescFromTitle(title),
+    };
+  });
+
+  await writeFile(OUT_DOCS, JSON.stringify(slidesDocs, null, 2), "utf8");
+  console.log(`已同步到 GitHub Pages：${OUT_DOCS}`);
+  console.log(`已复制图片到：${DOCS_PICTURE_DIR}`);
+  console.log("提示：如需自定义时间/标题/文案，请编辑 site/data/slides.json 或 docs/data/slides.json（或重新运行本脚本）。");
 }
 
 main();
